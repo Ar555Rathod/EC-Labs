@@ -17,7 +17,7 @@ function parseMatrix(text) {
 }
 
 /* ─────────────────── Convergence Chart ─────────────────── */
-function ConvergenceChart({ data, color = '#6366f1', label = '' }) {
+function ConvergenceChart({ data, color = '#000000', label = '' }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ function ConvergenceChart({ data, color = '#6366f1', label = '' }) {
     ctx.clearRect(0, 0, W, H);
 
     // Grid lines
-    ctx.strokeStyle = '#222233';
+    ctx.strokeStyle = '#e5e7eb';
     ctx.lineWidth = 0.5;
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + ((H - pad.top - pad.bottom) * i) / 4;
@@ -51,7 +51,7 @@ function ConvergenceChart({ data, color = '#6366f1', label = '' }) {
     }
 
     // Y-axis labels
-    ctx.fillStyle = '#8888a0';
+    ctx.fillStyle = '#64748b';
     ctx.font = '10px JetBrains Mono, monospace';
     ctx.textAlign = 'right';
     for (let i = 0; i <= 4; i++) {
@@ -71,7 +71,7 @@ function ConvergenceChart({ data, color = '#6366f1', label = '' }) {
     }
 
     // Axis labels
-    ctx.fillStyle = '#555570';
+    ctx.fillStyle = '#94a3b8';
     ctx.font = '10px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Iteration', W / 2, H - 5);
@@ -83,7 +83,7 @@ function ConvergenceChart({ data, color = '#6366f1', label = '' }) {
     ctx.restore();
 
     // Title
-    ctx.fillStyle = '#e8e8f0';
+    ctx.fillStyle = '#111827';
     ctx.font = '11px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(label, pad.left, 16);
@@ -161,7 +161,7 @@ function GraphVis({ tour, nCities }) {
     ctx.clearRect(0, 0, W, H);
 
     // Draw all edges light
-    ctx.strokeStyle = '#222233';
+    ctx.strokeStyle = '#e5e7eb';
     ctx.lineWidth = 1;
     for (let i = 0; i < nCities; i++) {
       for (let j = i + 1; j < nCities; j++) {
@@ -173,10 +173,10 @@ function GraphVis({ tour, nCities }) {
     }
 
     // Draw tour edges
-    ctx.strokeStyle = '#6366f1';
+    ctx.strokeStyle = '#000000';
     ctx.lineWidth = 2.5;
-    ctx.shadowColor = '#6366f1';
-    ctx.shadowBlur = 8;
+    ctx.shadowColor = 'rgba(0,0,0,0.1)';
+    ctx.shadowBlur = 4;
     for (let i = 0; i < tour.length - 1; i++) {
       const from = positions[tour[i]];
       const to = positions[tour[i + 1]];
@@ -188,7 +188,7 @@ function GraphVis({ tour, nCities }) {
     ctx.shadowBlur = 0;
 
     // Draw arrow heads
-    ctx.fillStyle = '#6366f1';
+    ctx.fillStyle = '#000000';
     for (let i = 0; i < tour.length - 1; i++) {
       const from = positions[tour[i]];
       const to = positions[tour[i + 1]];
@@ -211,15 +211,13 @@ function GraphVis({ tour, nCities }) {
     for (let i = 0; i < nCities; i++) {
       const { x, y } = positions[i];
       // Glow
-      ctx.beginPath();
-      ctx.arc(x, y, 16, 0, 2 * Math.PI);
-      ctx.fillStyle = '#16161f';
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
-      ctx.strokeStyle = i === tour[0] ? '#22c55e' : '#6366f1';
+      ctx.strokeStyle = i === tour[0] ? '#10b981' : '#000000';
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.fillStyle = i === tour[0] ? '#22c55e' : '#e8e8f0';
+      ctx.fillStyle = i === tour[0] ? '#10b981' : '#111827';
       ctx.font = '600 12px JetBrains Mono, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -261,7 +259,7 @@ function ComparisonChart({ asData, mmasData }) {
     ctx.clearRect(0, 0, W, H);
 
     // Grid
-    ctx.strokeStyle = '#222233';
+    ctx.strokeStyle = '#e5e7eb';
     ctx.lineWidth = 0.5;
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + ((H - pad.top - pad.bottom) * i) / 4;
@@ -272,7 +270,7 @@ function ComparisonChart({ asData, mmasData }) {
     }
 
     // Y labels
-    ctx.fillStyle = '#8888a0';
+    ctx.fillStyle = '#64748b';
     ctx.font = '10px JetBrains Mono, monospace';
     ctx.textAlign = 'right';
     for (let i = 0; i <= 4; i++) {
@@ -311,21 +309,21 @@ function ComparisonChart({ asData, mmasData }) {
       ctx.stroke();
     };
 
-    drawLine(asData, '#6366f1');
-    drawLine(mmasData, '#22c55e');
+    drawLine(asData, '#000000');
+    drawLine(mmasData, '#10b981');
 
     // Legend
     const lx = pad.left + 10;
-    ctx.fillStyle = '#6366f1';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(lx, 8, 12, 3);
-    ctx.fillStyle = '#e8e8f0';
+    ctx.fillStyle = '#111827';
     ctx.font = '10px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('AS', lx + 17, 13);
 
-    ctx.fillStyle = '#22c55e';
+    ctx.fillStyle = '#10b981';
     ctx.fillRect(lx + 45, 8, 12, 3);
-    ctx.fillStyle = '#e8e8f0';
+    ctx.fillStyle = '#111827';
     ctx.fillText('MMAS', lx + 62, 13);
   }, [asData, mmasData]);
 
@@ -352,7 +350,7 @@ function TourDisplay({ tour }) {
 }
 
 /* ─────────────────── Result Panel ─────────────────── */
-function ResultPanel({ result, color = '#6366f1' }) {
+function ResultPanel({ result, color = '#000000' }) {
   if (!result) return null;
   const nCities = result.parameters?.n_ants
     ? result.best_tour.length - 1
@@ -645,12 +643,12 @@ export default function App() {
 
         {/* ─── AS Results ────── */}
         {tab === 'as' && asResult && (
-          <ResultPanel result={asResult} color="#6366f1" />
+          <ResultPanel result={asResult} color="#000000" />
         )}
 
         {/* ─── MMAS Results ────── */}
         {tab === 'mmas' && mmasResult && (
-          <ResultPanel result={mmasResult} color="#22c55e" />
+          <ResultPanel result={mmasResult} color="#10b981" />
         )}
 
         {/* ─── Compare Results ────── */}
